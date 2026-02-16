@@ -1,174 +1,94 @@
-# Student Data Management System Lab
+# Python Data Structures Lab: Student Data Management System
 
-## Learning Goals
+## What is this project?
 
-- Utilize **lists, tuples, and sets** to store and manage student records.
-- Apply **list comprehensions** and **dictionary comprehensions** for efficient data filtering.
-- Use **generator expressions** to process large datasets efficiently.
-- Implement **set operations** for tracking unique student attributes.
-- Structure a Python application with modular data management techniques.
+This is a beginner-friendly lab to help you learn about Python data structures. You'll build a simple system to manage student information using lists, tuples, sets, and other Python tools. By the end, you'll understand how to store, filter, and process data efficiently.
 
-## Introduction
+## What you'll learn
 
-In this lab, you will build a **Student Data Management System** that allows users to store, filter, and process student records efficiently. The system will enable users to:
+- How to use lists and tuples to store data
+- List comprehensions for filtering data quickly
+- Generator expressions for handling large amounts of data without using too much memory
+- Sets for keeping track of unique items
+- How to organize your code into different files (modules)
 
-- Store and retrieve student information using **lists, tuples, and sets**.
-- Filter student data dynamically using **list comprehensions** and **dictionary comprehensions**.
-- Process large student datasets efficiently using **generator expressions**.
-- Track unique student attributes (e.g., **majors, completed courses**) using **sets**.
+## Before you start
 
-This lab will help you apply Python **data structures** to solve real-world problems efficiently and dynamically.
+You need:
+- Python installed on your computer (version 3.6 or higher)
+- Basic knowledge of Python (like variables, loops, and functions)
 
-## Setup Instructions
+## Getting started
 
-### Fork and Clone the Repository
+### Step 1: Get the code
 
-1. Go to the provided GitHub repository link.
-2. Fork the repository to your GitHub account.
-3. Clone the forked repository to your local machine using:
-   ```sh
-   git clone <repo-url>
-   cd course-7-module-1-python-data-structures-lab
-   ```
+1. Download or clone this project to your computer.
+2. Open a terminal and go to the project folder. Use the cd command to navigate to the folder.
 
-### Install Dependencies
+### Step 2: Set up the environment
 
-Ensure **Python** is installed:
-```sh
-python --version
-```
+1. Install the required tools. Run pipenv install in your terminal.
+2. Activate the virtual environment. Run pipenv shell in your terminal.
 
-Run the following command to install dependencies:
-```sh
-pipenv install
-```
+### Step 3: Run the tests
 
-Run the following to enter the virtual environment:
-```sh
-pipenv shell
-```
+To check if everything is working, run the tests. Use pytest -x in your terminal.
 
-To run the test suite, use:
-```sh
-pytest -x
-```
+## Project structure
 
-## Tasks
+- lib/ - The main code files
+  - student_data.py - Stores student information
+  - filters.py - Functions to filter students
+  - data_processing.py - Functions to format and display data
+  - set_operations.py - Functions using sets
+  - data_generator.py - Functions to generate data
+- testing/ - Test files to check your code
 
-### Task 1: Define the Problem
+## Tasks to complete
 
-The goal of this lab is to build a **Student Data Management System** that allows users to store, retrieve, and process student records efficiently. The system must provide the following capabilities:
+Follow these steps to build the system. Each step builds on the last.
 
-- Manage student records using **lists, tuples, and sets**.
-- Filter student data dynamically using **list comprehensions** and **set comprehensions**.
-- Process large datasets efficiently using **generator expressions**.
-- Track unique student attributes (e.g., completed courses) using **sets**.
+### Task 1: Set up student data
 
-The key challenge is to apply **efficient Python data structures** to dynamically handle, filter, and process student information.
+In lib/student_data.py, you'll see a list of students. Each student is a tuple with an ID, name, and major. You can change the data if you want.
 
----
+### Task 2: Filter students by major
 
-### Task 2: Determine the Design
+In lib/filters.py, complete the filter_students_by_major function. It should take a list of students and a major, and return only the students in that major. Use a list comprehension.
 
-The **Student Data Management System** will be built using structured data handling techniques, including:
+### Task 3: Format student data
 
-- **Lists & Tuples**: Store student data in structured collections.
-- **List Comprehensions & Generator Expressions**: Process and filter student records efficiently.
-- **Sets**: Track unique student data attributes such as completed courses and enrolled majors.
+In lib/data_processing.py, complete the format_student_data function. It should take one student (a tuple) and return a string like: ID: 101 | Name: Alice Johnson | Major: Computer Science
 
-#### Design Breakdown:
-- **Student list storage** using **tuples** and **lists**.
-- **Filtering capabilities** using **list comprehensions**.
-- **Memory-efficient data handling** with **generator expressions**.
-- **Tracking unique attributes** using **sets**.
+### Task 4: Display all students
 
-This structured approach ensures an **efficient, maintainable, and scalable** student data system.
+In lib/data_processing.py, complete the display_students function. It should loop through all students and print each one's formatted data using the function from Task 3.
 
----
+### Task 5: Find unique majors
 
-### Task 3: Develop the Code
+In lib/set_operations.py, complete the unique_majors function. It should take a list of students and return a set of all unique majors.
 
-#### Step 1: Define Student Records using Lists and Tuples
+### Task 6: Create a generator for students by major
 
-In `student_data.py`, define a list of students as tuples. You can use the example below,
-or make up your own student data.
+In lib/data_generator.py, complete the student_generator function. It should return a generator that yields students of a specific major.
 
-```python
-# List of students stored as tuples (ID, Name, Major)
-students = [
-    (101, "Alice Johnson", "Computer Science"),
-    (102, "Bob Smith", "Mathematics"),
-    (103, "Charlie Davis", "Physics"),
-    (104, "David Wilson", "Computer Science"),
-    (105, "Eve Lewis", "Mathematics"),
-]
-```
+## Testing your code
 
-#### Step 2: Filtering Students Using List Comprehensions
+After each task, run the tests to see if your code works. Use pytest -x in your terminal.
 
-In `filter.py`, edit the `filter_students_by_major` function to return a filtered list
-of students given a major using a list comprehension.
+If a test fails, check the error message and fix your code.
 
-#### Step 3: Displaying Student Data
+## Tips
 
-In `data_processing.py`, edit the `format_student_data` function to return a string for a given student formatted like:
-```python
-"ID: 10 | Name: Louis Medina | Major: Computer Science"
-```
+- Read the comments in the code files for hints.
+- Start with small changes and test often.
+- If you're stuck, look at Python documentation for lists, tuples, sets, etc.
+- Use print statements to see what your code is doing.
 
-#### Step 4: Displaying All Students' Data
+## What next?
 
-In `data_processing.py`, edit the `display_students` function to loop through all students and print each student's
-details using the `format_student_data` function.
+Once you finish all tasks, you'll have a working student data system. You can add more features like searching by name or adding new students. This will help you in real projects where you need to manage data.
 
-#### Step 5: Updating Student Courses Using Set Operations
+## Contributing
 
-In `set_operations.py`, edit the `unique_majors` function to return a set of unique student
-majors using set comprehension. For example, given a list of students like:
-```python
-[
-    (101, "Miles", "Mathematics"),
-    (102, "Laura", "Mathematics"),
-    (103, "Benji", "Physics"),
-    (104, "Natalia", "Physics"),
-    (105, "Nadia", "Mathematics"),
-]
-```
-the `unique_majors` function should return (in no particular order):
-```python
-{"Mathematics", "Physics"}
-```
-
-#### Step 6: Create a Student List Generator by Major
-
-In `data_generator.py`, edit the `student_generator` function to return a generator expression
-for all students by major. Example of a generator expression:
-
-```python
-(item_to_return for item_in_iterable in iterable if condition)
-
-# more concrete example:
-number_list = [1,2,3,4,5,6]
-generator_expression = (n * 2 for n in number_list if n > 3)
-```
-
-
----
-
-## Best Practices for Managing Student Data
-
-- **Use comments** to clarify logic.
-- **Optimize lookups** with dictionary `.get()` method.
-- **Use set operations** for efficient course tracking.
-- **Apply generator expressions** for memory efficiency.
-- **Update README** to document functionality.
-
-## Conclusion
-
-By mastering **Sequences, List Comprehensions, Generator Expressions, Dictionaries, and Sets**, developers can:
-
-- Optimize **student data storage and retrieval**.
-- Enhance **performance using efficient data structures**.
-- Improve **scalability using structured data management techniques**.
-
-This lab ensures real-world applicability of Python **data structures** in managing dynamic, scalable, and efficient datasets.
+If you find issues or want to improve this lab, check the CONTRIBUTING.md file for how to help.
